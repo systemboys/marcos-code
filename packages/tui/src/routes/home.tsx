@@ -1,6 +1,5 @@
 import { Prompt, type PromptRef } from "../component/prompt"
-import { createEffect, createMemo, createSignal, onMount, Show, untrack } from "solid-js"
-import { Logo } from "../component/logo"
+import { createEffect, createMemo, createSignal, For, onMount, Show, untrack } from "solid-js"
 import { useArgs } from "../context/args"
 import { useRouteData } from "../context/route"
 import { usePromptRef } from "../context/prompt"
@@ -89,15 +88,14 @@ export function Home() {
         paddingLeft={dimensions().width < 44 ? 1 : 2}
         paddingRight={dimensions().width < 44 ? 1 : 2}
       >
-        <box flexGrow={1} minHeight={0} />
-        <box height={3} minHeight={0} flexShrink={1} />
+        <box height={1} flexShrink={0} />
         <box
           flexShrink={0}
           onSizeChange={function () {
             setLogoWidth(this.width)
           }}
         >
-          <Logo />
+          <GtiBanner />
         </box>
         <box height={1} flexShrink={0} />
         <UpdateNotification width={logoWidth()} />
@@ -122,6 +120,37 @@ export function Home() {
         }}
       </Show>
     </>
+  )
+}
+
+const gtiWordmark = [
+  "░██████╗░████████╗██╗  ▒█▀▀█ ▒█░░░ ▒█▀▀▀█ ▒█▀▀█ ░█▀▀█ ▒█░░░    ▀▀█▀▀ ▒█▀▀▀ ▒█▀▀█",
+  "██╔════╝░╚══██╔══╝██║  ▒█░▄▄ ▒█░░░ ▒█░░▒█ ▒█▀▀▄ ▒█▄▄█ ▒█░░░    ░▒█░░ ▒█▀▀▀ ▒█░░░",
+  "██║░░██╗░░░░██║░░░██║  ▒█▄▄█ ▒█▄▄█ ▒█▄▄▄█ ▒█▄▄█ ▒█░▒█ ▒█▄▄█    ░▒█░░ ▒█▄▄▄ ▒█▄▄█",
+  "██║░░╚██╗░░░██║░░░██║",
+  "╚██████╔╝░░░██║░░░██║  ▀█▀ █▀▀▄ █▀▀ █▀▀█ █▀▀█ █▀▄▀█ █▀▀█ ▀▀█▀▀ ░▀░ █▀▀ █▀▀█",
+  "░╚═════╝░░░░╚═╝░░░╚═╝  ▒█░ █░░█ █▀▀ █░░█ █▄▄▀ █░▀░█ █▄▄█ ░░█░░ ▀█▀ █░░ █▄▄█",
+  "▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄█▄ ▀░░▀ ▀░░ ▀▀▀▀ ▀░▀▀ ▀░░░▀ ▀░░▀ ░░▀░░ ▀▀▀ ▀▀▀ ▀░░▀",
+]
+
+function GtiBanner() {
+  const theme = useTheme()
+  const dimensions = useTerminalDimensions()
+  const expanded = () => dimensions().width >= 84 && dimensions().height >= 22
+  const headline = () => (dimensions().width >= 35 ? "GTi · Global Tec Informática" : "GTi")
+
+  return (
+    <box flexDirection="column" alignItems="center">
+      <Show when={expanded()} fallback={<text fg={theme.text.action.primary.selected}>{headline()}</text>}>
+        <box flexDirection="column" alignItems="flex-start">
+          <For each={gtiWordmark}>{(line) => <text fg={theme.text.action.primary.selected}>{line}</text>}</For>
+        </box>
+      </Show>
+      <Show when={dimensions().height >= 22 && dimensions().width >= 72}>
+        <text fg={theme.text.muted}>A Tecnologia da Informação é o Futuro - Copyright 2001 SystemBoys</text>
+        <text fg={theme.text.muted}>https://systemboys.com.br - Mirador - MA</text>
+      </Show>
+    </box>
   )
 }
 
