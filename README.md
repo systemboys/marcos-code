@@ -4,6 +4,8 @@ Agente de programação para terminal, baseado no [OpenCode](https://github.com/
 
 O Marcos Code abre na pasta do teu projeto. Pelo terminal, tu pode conversar com um modelo de IA, navegar pelo código e pedir alterações ou testes, conforme as permissões que configurar.
 
+![Tela inicial do Marcos Code com o banner GTi em cobre, tema escuro e campo de conversa](branding/marcos-code-terminal.png)
+
 ## O que esta edição traz
 
 - Tema **GTi Dark**, com fundo grafite e destaques em cobre.
@@ -40,3 +42,4 @@ A versão portátil para Windows está **em preparação**. Ainda não há um `m
 A base e o trabalho original são dos [mantenedores e contribuidores do OpenCode](https://github.com/anomalyco/opencode). A personalização do Marcos Code é da **SystemBoys / GTi**. Este projeto é independente e não é uma versão oficial do OpenCode.
 
 A [licença MIT e os avisos originais](LICENSE) são preservados.
+
