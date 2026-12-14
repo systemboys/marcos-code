@@ -35,11 +35,11 @@ Veja o [guia de instalação no Debian](INSTALL-MARCOS-CODE.md#instalar-a-vers%C
 
 ## Windows
 
-**[Baixar Marcos Code portátil para Windows x64](https://github.com/systemboys/marcos-code/releases/download/marcos-code-v0.1.0/marcos-code-windows-x64.zip)**
+**[Baixar Marcos Code v0.1.1 portátil para Windows x64](https://github.com/systemboys/marcos-code/releases/download/marcos-code-v0.1.1/marcos-code-windows-x64.zip)**
 
-Extraia o ZIP e abra `marcos-code.exe`, no computador ou direto do pendrive. O tema GTi Dark e o ícone GTi já vêm embutidos. O executável não é assinado.
+Extraia o ZIP e abra `marcos-code.exe`, no computador ou direto do pendrive. Esta versão mostra **MARCOS CODE** ao sair com `/exit` e inclui o tema GTi Dark, o ícone GTi e o alerta sonoro padrão. O executável não é assinado.
 
-Veja a [página da versão](https://github.com/systemboys/marcos-code/releases/tag/marcos-code-v0.1.0) para conferir o SHA-256 e as instruções de compilação.
+Veja a [página da versão v0.1.1](https://github.com/systemboys/marcos-code/releases/tag/marcos-code-v0.1.1) para conferir o SHA-256. O [download da versão anterior (v0.1.0)](https://github.com/systemboys/marcos-code/releases/download/marcos-code-v0.1.0/marcos-code-windows-x64.zip) continua disponível.
 
 ## Créditos e licença
 
