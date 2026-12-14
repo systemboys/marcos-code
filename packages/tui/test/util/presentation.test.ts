@@ -28,3 +28,13 @@ test("keeps the session continuation after an update", () => {
     "  Continue  opencode -s ses_123",
   ])
 })
+
+test("prints the three-line Marcos Code exit wordmark", () => {
+  const lines = Bun.stripANSI(epilogue({ session: { title: "A session", sessionID: "ses_123" } }) ?? "").split("\n")
+  expect(lines.slice(0, 4)).toEqual([
+    "  ▒█▀▄▀█ █▀▀█ █▀▀█ █▀▀ █▀▀█ █▀▀ 　 ▒█▀▀█ █▀▀█ █▀▀▄ █▀▀",
+    "  ▒█▒█▒█ █▄▄█ █▄▄▀ █░░ █░░█ ▀▀█ 　 ▒█░░░ █░░█ █░░█ █▀▀",
+    "  ▒█░░▒█ ▀░░▀ ▀░▀▀ ▀▀▀ ▀▀▀▀ ▀▀▀ 　 ▒█▄▄█ ▀▀▀▀ ▀▀▀░ ▀▀▀",
+    "",
+  ])
+})
