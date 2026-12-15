@@ -5,6 +5,7 @@ import { Effect, Schema } from "effect"
 import fs from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 import { OPENCODE_VERSION } from "../src/version"
 import { isolatedEnv } from "./fixture/environment"
 
@@ -133,6 +134,19 @@ serviceTest(
   120_000,
 )
 
+serviceTest(
+  "starting from an external project loads the Bun JSX transform in the daemon",
+  async () => {
+    await using home = await serviceHome()
+    const project = path.join(home.root, "external project")
+    await fs.mkdir(project)
+    await cliFrom(project, home, "service", "start")
+    await settled(home)
+    await stopped(home)
+  },
+  60_000,
+)
+
 type Home = Awaited<ReturnType<typeof serviceHome>>
 type Snapshot = Awaited<ReturnType<typeof snapshot>>
 
@@ -172,7 +186,19 @@ async function serviceHome(options: { readonly failBoot?: boolean } = {}) {
 }
 
 async function cli(home: Home, ...args: string[]) {
-  const child = Bun.spawn([process.execPath, home.entry, ...args], { env: home.env, stdout: "pipe", stderr: "pipe" })
+  return cliFrom(undefined, home, ...args)
+}
+
+async function cliFrom(cwd: string | undefined, home: Home, ...args: string[]) {
+  // Configure the parent as bunfig does for the dev launcher; the daemon must
+  // propagate this itself when its working directory has no bunfig.
+  const preload = cwd ? ["--preload", fileURLToPath(import.meta.resolve("@opentui/solid/preload"))] : []
+  const child = Bun.spawn([process.execPath, ...preload, home.entry, ...args], {
+    cwd,
+    env: home.env,
+    stdout: "pipe",
+    stderr: "pipe",
+  })
   const [code, stdout, stderr] = await Promise.all([
     child.exited,
     new Response(child.stdout).text(),

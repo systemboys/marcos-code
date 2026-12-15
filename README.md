@@ -33,6 +33,42 @@ Use `/connect` para conectar tua conta e `/models` para escolher um modelo. A in
 
 Veja o [guia de instalação no Debian](INSTALL-MARCOS-CODE.md#instalar-a-vers%C3%A3o-publicada-no-debian-novo) para mais detalhes.
 
+### Comandos rápidos
+
+**No terminal**, entre primeiro na pasta do teu projeto:
+
+| Comando | O que faz |
+| --- | --- |
+| `marcos-code` | Abre a interface do agente na pasta atual. |
+| `marcos-code -c` | Continua a última sessão do projeto (`--continue`). |
+| `marcos-code -s <ID>` | Retoma uma sessão pelo ID (`--session`). Confira o ID: se ele não existir, o CLI o usa na primeira mensagem de uma nova sessão. |
+| `marcos-code -p "Liste os testes deste projeto"` | Abre o agente e envia a mensagem inicial (`--prompt`). |
+| `marcos-code --auto` | Aprova automaticamente ações que não estejam explicitamente negadas. Prefira o modo normal na produção e em máquinas de clientes. |
+| `marcos-code --standalone` | Abre com um servidor só para essa execução. |
+| `marcos-code --help` | Mostra a ajuda e as opções da versão instalada. |
+
+**Dentro do agente**:
+
+- `/sessions` ou `/resume`: escolha uma sessão do Marcos Code para retomar.
+- `/new`: inicie uma nova sessão; depois da primeira mensagem, use `/rename Nome da tarefa` para dar um nome a ela.
+- `/connect` e `/models`: conecte a conta e escolha o modelo.
+- `/usage`: veja as informações de uso que o provedor disponibiliza; `/status` mostra o estado do agente.
+- `/settings` e `/exit`: abra as configurações ou saia do Marcos Code.
+
+As sessões do Codex e do Claude Code não aparecem na lista do Marcos Code. Os perfis do teu `ai-browser` são de um lançador externo, não são opções do Marcos Code.
+
+### Se o Marcos Code falhar ao iniciar no Linux
+
+Se aparecer `Starting background server...` seguido de `Cannot find module 'react/jsx-dev-runtime'`, o problema está na partida do servidor em segundo plano da cópia executada pelo Bun, não nas dependências do projeto que tu abriu. Não instale React no projeto para contornar isso.
+
+Em uma versão afetada, abra o Marcos Code no diretório do projeto com:
+
+```bash
+marcos-code --standalone
+```
+
+Esse modo usa um servidor só para a execução atual. Depois de atualizar o código com a correção, volte a usar `marcos-code` normalmente, sem a opção.
+
 ## Windows
 
 **[Baixar Marcos Code v0.1.1 portátil para Windows x64](https://github.com/systemboys/marcos-code/releases/download/marcos-code-v0.1.1/marcos-code-windows-x64.zip)**

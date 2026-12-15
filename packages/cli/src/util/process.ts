@@ -1,4 +1,5 @@
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 
 const entrypoint = process.argv[1] ? path.resolve(process.argv[1]) : undefined
 
@@ -7,7 +8,11 @@ export function selfCommand() {
   if (runtime !== "bun" && runtime !== "node" && runtime !== "nodejs") return [process.execPath]
   if (!entrypoint) throw new Error("Failed to resolve CLI entrypoint")
   if (runtime === "node" || runtime === "nodejs") return [process.execPath, ...nodeFlags(), entrypoint]
-  return [process.execPath, entrypoint]
+  // The background server inherits the selected project as its working directory,
+  // where Bun does not load packages/cli/bunfig.toml. Preserve the TUI transform
+  // explicitly for source runs; compiled binaries and Node use their own path.
+  const preload = fileURLToPath(import.meta.resolve("@opentui/solid/preload"))
+  return [process.execPath, "--preload", preload, entrypoint]
 }
 
 function nodeFlags() {
